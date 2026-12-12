@@ -452,7 +452,8 @@ function ekranAyarlar(main) {
     </div>`;
   $('#s-goster', main).onchange = e => { $('#s-anahtar', main).type = e.target.checked ? 'text' : 'password'; };
   $('#f-veri', main).onsubmit = e => { e.preventDefault(); const f = e.target; ayarKaydet({ anahtar: metinAl(f, 'anahtar'), aracAdres: metinAl(f, 'aracAdres'), aracParola: metinAl(f, 'aracParola') }); bildir('Veri kaynakları kaydedildi'); ornekRozet(); };
-  $('#dene', main).onclick = () => baglantiDene($('#dene-s', main));
+  // Dene önce formdaki değerleri kaydeder: kullanıcı Kaydet'i atlasa da yazdığı anahtar denenir.
+  $('#dene', main).onclick = () => { $('#f-veri', main).requestSubmit(); baglantiDene($('#dene-s', main)); };
   $('#f-gorunum', main).onchange = e => {
     const f = e.currentTarget; ayarKaydet({ tema: f.elements.tema.value, ornek: f.elements.ornek.checked });
     temaUygula(); ornekRozet(); if (e.target.name === 'ornek') bildir(f.elements.ornek.checked ? 'Örnek veri açık: gösterilen sayılar gerçek değil' : 'Örnek veri kapalı');
