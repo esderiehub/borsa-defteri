@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F6F3EA" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#14181B" media="(prefers-color-scheme: dark)">
+  <meta name="description" content="ABD borsası için kişisel defter: portföy, temel ve teknik analiz, trade planı, işlem günlüğü. Yatırım tavsiyesi değildir.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Defter">
+  <title>Borsa Defteri</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="css/stil.css">
+</head>
+<body>
+  <a class="atla" href="#icerik">İçeriğe geç</a>
+  <header class="ust">
+    <div class="ust-ic">
+      <a class="marka" href="#portfoy"><span class="marka-ad">Borsa Defteri</span></a>
+      <span id="ornek-rozet" class="rozet" hidden>Örnek veri: gerçek değil</span>
+      <span id="piyasa" class="piyasa" aria-live="polite"></span>
+      <button id="yenile" class="dugme ikon" type="button" aria-label="Verileri yenile" title="Verileri yenile">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+    <nav class="sekmeler" aria-label="Ekranlar">
+      <a href="#portfoy" data-sekme="portfoy">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10m6 10V4m6 16v-8m4 8H2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Portföy</span></a>
+      <a href="#hisse" data-sekme="hisse">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4.5-4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Hisse</span></a>
+      <a href="#tara" data-sekme="tara">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Tara</span></a>
+      <a href="#gunluk" data-sekme="gunluk">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h11a2 2 0 0 1 2 2v16H7a2 2 0 0 1-2-2V4a1 1 0 0 1 1-1zM9 8h6M9 12h6M9 16h3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Günlük</span></a>
+      <a href="#ayarlar" data-sekme="ayarlar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10m4 0h2M4 12h4m4 0h8M4 18h12m4 0h0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="6" r="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="12" r="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="18" r="2" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Ayarlar</span></a>
+    </nav>
+  </header>
+
+  <h1 id="sayfa-baslik" class="gizli">Borsa Defteri</h1>
+  <main id="icerik" tabindex="-1"></main>
+
+  <footer class="dipnot">Kendi yöntemimiz, eğitim ve kişisel takip içindir. <strong>Yatırım tavsiyesi değildir.</strong> Veriler: Finnhub; grafik, opsiyon, tarama ve ORB senin aracın üzerinden Yahoo, FinViz ve OpenInsider.</footer>
+
+  <dialog id="dlg" aria-labelledby="dlg-baslik">
+    <form id="dlg-form" method="dialog" novalidate>
+      <h2 id="dlg-baslik"></h2>
+      <div id="dlg-govde"></div>
+      <p id="dlg-hata" class="form-hata" role="alert" hidden></p>
+      <div class="dugmeler">
+        <button type="button" id="dlg-sil" class="dugme tehlike" hidden>Sil</button>
+        <span class="bosluk"></span>
+        <button type="button" id="dlg-vazgec" class="dugme ikincil">Vazgeç</button>
+        <button type="submit" id="dlg-tamam" class="dugme birincil">Kaydet</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="bildirim" class="bildirim" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/temel.js" defer></script>
+  <script src="js/hesap.js" defer></script>
+  <script src="js/ekranlar.js" defer></script>
+  <script src="js/hisse.js" defer></script>
+  <script src="js/uygulama.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "Borsa Defteri",
+  "short_name": "Defter",
+  "description": "ABD borsası için kişisel defter. Yatırım tavsiyesi değildir.",
+  "lang": "tr",
+  "start_url": "./#portfoy",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F6F3EA",
+  "theme_color": "#F6F3EA",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
